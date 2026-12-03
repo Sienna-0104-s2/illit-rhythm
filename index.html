@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120f1b">
+  <title>我要逮捕你 · ILLIT 像素演出</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="level.js"></script>
+  <script defer src="actors.js"></script>
+  <script defer src="chart.js"></script>
+  <script defer src="stage.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wordmark"><span class="mark" aria-hidden="true"></span> ILLIT</div>
+    <button id="sound" class="sound" type="button" aria-pressed="true"><span aria-hidden="true">♪</span> <span id="sound-label">声音开</span></button>
+  </header>
+  <main>
+    <div id="machine" class="machine" data-state="idle">
+      <div class="screen" id="screen">
+        <canvas id="stage" width="480" height="270" aria-label="横版像素关卡"></canvas>
+        <div class="screen-overlay" id="opening">
+          <div class="cover">
+            <p class="artist">I L L I T</p>
+            <h1>我要逮捕你<span>!</span></h1>
+            <p class="subtitle">YOU’RE UNDER ARREST</p>
+            <div class="actions">
+              <button type="button" id="watch" class="watch"><span aria-hidden="true">▶</span> 播放演出</button>
+              <button type="button" id="play" class="play">开始挑战</button>
+            </div>
+          </div>
+        </div>
+        <div class="screen-overlay" id="completed" hidden>
+          <div class="cover finish">
+            <p class="artist">CASE CLOSED</p>
+            <h2 id="end-title">逮捕完成!</h2>
+            <p id="end-stats"></p>
+            <div class="actions">
+              <button type="button" id="replay" class="watch">再来一次</button>
+              <button type="button" id="return" class="play">返回标题</button>
+            </div>
+          </div>
+        </div>
+        <button type="button" class="tap" id="tap" aria-label="跳跃" hidden></button>
+      </div>
+      <div class="transport">
+        <button type="button" id="pause" class="pause" disabled aria-label="暂停" title="暂停"><span aria-hidden="true">Ⅱ</span></button>
+        <span id="clock" class="clock">00:00</span>
+        <div id="progress" class="progress" role="progressbar" aria-label="演出进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+        <span id="duration" class="clock">02:09</span>
+        <button type="button" id="restart" class="reset" disabled aria-label="返回标题" title="返回标题"><span aria-hidden="true">↶</span></button>
+      </div>
+    </div>
+    <div class="under">
+      <div class="instructions">
+        <span><kbd>SPACE</kbd><span class="tapcopy">或轻点画面</span></span>
+        <span><b>×1</b> <span id="single-hint">听到口哨或重音按一次</span></span>
+        <span><b>×2</b> <span id="double-hint">跟着两声短音各按一次</span></span>
+      </div>
+      <div class="media">
+        <button type="button" class="text-button" id="import">导入原声</button>
+        <input type="file" id="file" accept="video/*,audio/*,.mp4,.webm,.mp3,.wav,.m4a,.ogg,.flac" hidden>
+        <a id="official" href="https://www.bilibili.com/video/BV17Fxu6sEBP/" target="_blank" rel="noopener noreferrer">原伴奏 ↗</a>
+      </div>
+    </div>
+    <p id="source-info" class="source-info" role="status">当前音轨 · ILLIT《我要逮捕你》8-bit · 电钢琴收尾</p>
+    <audio id="demo-audio" src="audio-tuning/illit-fm-pure-synth-piano-ending.mp3" preload="auto" hidden></audio>
+    <video id="audio-file" hidden playsinline preload="metadata"></video>
+  </main>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/.DS_Store
+/Thumbs.db
+/node_modules/
+/pixel-performance.mp4
+/pixel-soundtrack.mp3
+/audio-tuning/*
+!/audio-tuning/illit-fm-pure-synth-piano-ending.mp3
